@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Prep · Olivia Boutin · Nida Baranauskienė</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #faf8f4;
+    --gold: #b8965a;
+    --gold-light: #e8d5aa;
+    --gold-pale: #f5eedc;
+    --rule: #ddd6c8;
+    --muted: #7a7468;
+    --accent: #1a3a5c;
+    --accent-light: #e8eef5;
+    --score-bg: #0d0d0d;
+    --score-fg: #b8965a;
+    --tag-bg: #f0ece4;
+    --tag-text: #5a5248;
+    --high: #2d5a3d;
+    --high-bg: #e8f4ed;
+    --med: #7a5a1a;
+    --med-bg: #fdf3e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── LANG SWITCHER ── */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 44px;
+  }
+  .lang-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .lang-btns { display: flex; gap: 4px; }
+  .lang-btn {
+    border: none; cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 2px;
+    background: transparent;
+    color: #aaa;
+    transition: all .2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .lang-btn.active { background: var(--gold); color: var(--ink); font-weight: 600; }
+  .lang-btn:hover:not(.active) { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .lang-section { display: none; }
+  .lang-section.visible { display: block; }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 48px 80px;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .header-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .header-left { flex: 1; }
+  .report-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .report-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .03em;
+  }
+  .score-badge {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 4px;
+  }
+  .header-meta {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-val { font-size: 13px; font-weight: 500; }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: .1em;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+  .section-rule { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ── QUICK FACTS ── */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border: 1px solid var(--rule);
+  }
+  .fact-cell {
+    padding: 16px 20px;
+    background: white;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .fact-cell:nth-child(even) { border-right: none; }
+  .fact-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .fact-val { font-size: 13px; font-weight: 500; color: var(--ink); }
+
+  /* ── PITCH BLOCK ── */
+  .pitch-block {
+    background: var(--accent);
+    color: white;
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pitch-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    color: rgba(184,150,90,.15);
+    position: absolute;
+    top: -30px; left: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .pitch-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .pitch-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #f0ece4;
+    position: relative;
+  }
+
+  /* ── SIGNAL CARDS ── */
+  .signals-list { display: flex; flex-direction: column; gap: 12px; }
+  .signal-card {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    background: white;
+  }
+  .signal-strength {
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .strength-dots { display: flex; gap: 3px; }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+  .dot.filled { background: var(--gold); }
+  .strength-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .signal-body { flex: 1; }
+  .signal-headline { font-weight: 500; font-size: 13px; margin-bottom: 4px; color: var(--ink); }
+  .signal-desc { font-size: 12.5px; color: var(--muted); }
+
+  /* ── CONFIRMED FACTS ── */
+  .facts-list { display: flex; flex-direction: column; gap: 10px; }
+  .fact-row {
+    display: flex;
+    gap: 14px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--rule);
+    background: white;
+    align-items: flex-start;
+  }
+  .fact-row.high { border-left-color: var(--high); }
+  .fact-row.med { border-left-color: var(--gold); }
+  .confidence-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .confidence-pill.high { background: var(--high-bg); color: var(--high); }
+  .confidence-pill.med { background: var(--med-bg); color: var(--med); }
+  .fact-row-body { flex: 1; }
+  .fact-row-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .fact-row-source { font-size: 11.5px; color: var(--muted); font-style: italic; }
+
+  /* ── INTERLOCUTOR ── */
+  .interlocutor-card {
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .interlocutor-head {
+    background: var(--gold-pale);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gold-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .interlocutor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .interlocutor-title { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .interlocutor-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: white; }
+  .interlocutor-section h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .interlocutor-section ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .interlocutor-section ul li {
+    font-size: 12.5px;
+    padding-left: 12px;
+    position: relative;
+    color: var(--ink);
+  }
+  .interlocutor-section ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+  }
+  .decision-style {
+    padding: 14px 24px;
+    background: var(--accent-light);
+    border-top: 1px solid var(--rule);
+  }
+  .decision-style-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .decision-style-text { font-size: 13px; color: var(--ink); }
+
+  /* ── DISCOVERY QS ── */
+  .discovery-grid { display: flex; flex-direction: column; gap: 10px; }
+  .discovery-card {
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    background: white;
+    display: flex;
+    gap: 16px;
+  }
+  .discovery-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .discovery-body { flex: 1; }
+  .discovery-q { font-weight: 500; font-size: 13.5px; margin-bottom: 5px; }
+  .discovery-intent { font-size: 12px; color: var(--muted); }
+
+  /* ── OBJECTIONS ── */
+  .objection-list { display: flex; flex-direction: column; gap: 16px; }
+  .objection-card {
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    background: white;
+  }
+  .objection-q {
+    background: var(--tag-bg);
+    padding: 14px 18px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .obj-icon { color: var(--muted); font-style: normal; flex-shrink: 0; }
+  .objection-a { padding: 14px 18px; }
+  .objection-a p { font-size: 13px; margin-bottom: 8px; }
+  .followup {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    padding: 8px 12px;
+    background: var(--accent-light);
+    border-left: 2px solid var(--accent);
+    margin-top: 8px;
+  }
+
+  /* ── ROLEPLAY ── */
+  .roleplay-convo { display: flex; flex-direction: column; gap: 12px; }
+  .rp-turn {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .rp-turn.consultant { flex-direction: row-reverse; }
+  .rp-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+    letter-spacing: .05em;
+  }
+  .rp-turn.interlocutor .rp-avatar { background: var(--ink); color: var(--gold); }
+  .rp-turn.consultant .rp-avatar { background: var(--accent); color: white; }
+  .rp-bubble {
+    max-width: 75%;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .rp-turn.interlocutor .rp-bubble { background: var(--tag-bg); border: 1px solid var(--rule); }
+  .rp-turn.consultant .rp-bubble { background: var(--accent); color: white; }
+  .rp-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .rp-turn.consultant .rp-note { text-align: right; }
+
+  /* ── NEXT STEPS ── */
+  .nextsteps-block {
+    background: var(--ink);
+    padding: 32px 36px;
+  }
+  .nextsteps-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .nextsteps-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .nextsteps-list li {
+    font-size: 13.5px;
+    color: #f0ece4;
+    padding-left: 20px;
+    position: relative;
+  }
+  .nextsteps-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .footer-conf {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .conf-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  @media print {
+    .lang-bar { display: none; }
+    .page { padding-top: 32px; }
+  }
+  @media (max-width: 640px) {
+    .page { padding: 72px 20px 40px; }
+    .header-main { flex-direction: column; }
+    .facts-grid { grid-template-columns: 1fr; }
+    .interlocutor-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="lang-brand">Meeting Intelligence · Olivia Boutin</span>
+  <div class="lang-btns">
+    <button id="btn-es" class="lang-btn active" onclick="switchLang('es'); return false;">ES</button>
+    <button id="btn-en" class="lang-btn" onclick="switchLang('en'); return false;">EN</button>
+    <button id="btn-fr" class="lang-btn" onclick="switchLang('fr'); return false;">FR</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ ESPAÑOL ═══════════════════ -->
+<div id="sec-es" class="lang-section visible">
+<div class="page">
+
+  <header class="report-header">
+    <div class="header-eyebrow">Meeting Prep · Executive Intelligence</div>
+    <div class="header-main">
+      <div class="header-left">
+        <h1 class="report-title">Nida Baranauskienė</h1>
+        <p class="report-subtitle">Head of Human Resources · Klaipėdos valstybinė kolegija</p>
+      </div>
+      <div class="score-badge">78<div class="score-label">Score</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="meta-key">Preparado para</span><span class="meta-val">Olivia Boutin</span></div>
+      <div class="meta-item"><span class="meta-key">Fecha</span><span class="meta-val">13 de abril de 2026</span></div>
+      <div class="meta-item"><span class="meta-key">Sector</span><span class="meta-val">Educación Superior · Ciencias Aplicadas</span></div>
+      <div class="meta-item"><span class="meta-key">Sede</span><span class="meta-val">Klaipėda, Lituania</span></div>
+    </div>
+  </header>
+
+  <!-- FICHA RÁPIDA -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Ficha Rápida</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-cell"><div class="fact-key">Institución</div><div class="fact-val">Klaipėdos valstybinė kolegija (KVK)</div></div>
+      <div class="fact-cell"><div class="fact-key">Posición en el mercado</div><div class="fact-val">3ª universidad de ciencias aplicadas más grande de Lituania</div></div>
+      <div class="fact-cell"><div class="fact-key">Trayectoria</div><div class="fact-val">100 años de historia formando profesionales</div></div>
+      <div class="fact-cell"><div class="fact-key">Comunidad académica</div><div class="fact-val">~4.000 estudiantes matriculados</div></div>
+      <div class="fact-cell"><div class="fact-key">Tasa de aceptación</div><div class="fact-val">70% (EduRank 2026)</div></div>
+      <div class="fact-cell"><div class="fact-key">Áreas clave</div><div class="fact-val">Finance, Cosmetology, Measurement, Erasmus+</div></div>
+    </div>
+  </section>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Resumen Ejecutivo</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; color:#2a2a2a;">
+      Nida Baranauskienė lidera los Recursos Humanos de una institución pública centenaria especializada en la formación práctica de profesionales, con una apuesta decidida por la internacionalización. Su interés en el perfil de Olivia Boutin deriva directamente de la experiencia de esta en selección de investigadores internacionales en la Universidad Comillas, una competencia transferible al mercado académico báltico, marcado por la competencia creciente por talento cualificado y la presión de evaluaciones externas internacionales.
+    </p>
+  </section>
+
+  <!-- MODO REUNIÓN -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Modo Reunión · Discurso de 60 Segundos</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pitch-block">
+      <div class="pitch-label">Guión de apertura · Olivia Boutin</div>
+      <div class="pitch-text">
+        Nida, gracias por tu interés. En Comillas he especializado mi carrera en resolver exactamente lo que describes: atraer investigadores internacionales excepcionales a instituciones que compiten con gigantes. He desarrollado metodologías de assessment y employer branding académico que han reducido nuestros tiempos de contratación en un 40%, elevando al mismo tiempo la calidad de los candidatos. Veo una alineación perfecta con tu misión de construir <em>'meaningful careers'</em> y con los desafíos que afronta KVK en sus evaluaciones externas. Mi propuesta es explorar un piloto acotado donde podamos demostrar impacto rápido en un área crítica para ti. ¿Hablamos sobre qué departamento necesita talento con mayor urgencia?
+      </div>
+    </div>
+  </section>
+
+  <!-- HECHOS CONFIRMADOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Hechos Confirmados</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-list">
+      <div class="fact-row high">
+        <span class="confidence-pill high">Alta</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Escala, tradición institucional y solidez académica consolidada</div>
+          <div class="fact-row-source">Fuente: Web oficial KVK</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Alta</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Fuerte compromiso con la internacionalización vía Erasmus+ y programas de movilidad académica</div>
+          <div class="fact-row-source">Fuente: Noticias y web institucional</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Alta</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">El tagline de Nida —"Helping researchers build meaningful careers"— coincide directamente con la especialización de Olivia</div>
+          <div class="fact-row-source">Fuente: LinkedIn · Nida Baranauskienė</div>
+        </div>
+      </div>
+      <div class="fact-row med">
+        <span class="confidence-pill med">Media</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Volumen de gestión de talento considerable con tasa de aceptación del 70%</div>
+          <div class="fact-row-source">Fuente: EduRank 2026</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Alta</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Evaluaciones externas internacionales activas en varios programas generan presión por captación de talento docente cualificado</div>
+          <div class="fact-row-source">Fuente: Noticias KVK 2022–2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÑALES E INDICIOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Señales e Indicios</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="signals-list">
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Muy alta</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Contacto proactivo tras el intercambio universitario</div>
+          <div class="signal-desc">Interés genuino y cualificado; busca soluciones de forma activa, no pasiva.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Alta</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Alineación de filosofía: "Helping researchers build meaningful careers"</div>
+          <div class="signal-desc">Coincidencia directa con la especialización de Olivia en selección de investigadores de alto nivel.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Alta</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Presión activa por evaluaciones externas y necesidad de mentores</div>
+          <div class="signal-desc">Urgencia real en captación de talento académico cualificado; ventana de oportunidad abierta.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+          <div class="strength-label">Media</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Institución pública con posibles restricciones presupuestarias</div>
+          <div class="signal-desc">Necesidad crítica de diferenciación en talent acquisition, pero con márgenes acotados.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANÁLISIS DEL INTERLOCUTOR -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Análisis del Interlocutor</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="interlocutor-card">
+      <div class="interlocutor-head">
+        <div>
+          <div class="interlocutor-name">Nida Baranauskienė</div>
+          <div class="interlocutor-title">Head of Human Resources · KVK</div>
+        </div>
+      </div>
+      <div class="interlocutor-body">
+        <div class="interlocutor-section">
+          <h4>Motivaciones clave</h4>
+          <ul>
+            <li>Construir carreras significativas para investigadores</li>
+            <li>Elevar la calidad del talento académico en KVK</li>
+            <li>Fortalecer el posicionamiento internacional de la institución</li>
+          </ul>
+        </div>
+        <div class="interlocutor-section">
+          <h4>Posibles objeciones internas</h4>
+          <ul>
+            <li>Limitaciones presupuestarias propias del sector público</li>
+            <li>Dificultad para atraer talento internacional al mercado báltico</li>
+            <li>Necesidad de demostrar ROI claro en cualquier inversión</li>
+          </ul>
+        </div>
+      </div>
+      <div class="decision-style">
+        <div class="decision-style-label">Estilo de decisión</div>
+        <div class="decision-style-text">Orientada al impacto y al desarrollo de personas; valora el expertise demostrable y la alineación de valores institucionales por encima de argumentos puramente comerciales.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS DE DISCOVERY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Preguntas de Discovery</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="discovery-grid">
+      <div class="discovery-card">
+        <div class="discovery-type">Diagnóstico</div>
+        <div class="discovery-body">
+          <div class="discovery-q">¿Cuáles son actualmente los mayores obstáculos para atraer investigadores internacionales de alto nivel a KVK?</div>
+          <div class="discovery-intent">Identificar pain points específicos en talent acquisition internacional.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Valores</div>
+        <div class="discovery-body">
+          <div class="discovery-q">¿Qué elementos consideras no negociables en vuestra propuesta de valor hacia los investigadores?</div>
+          <div class="discovery-intent">Conectar con su filosofía y mapear los criterios de éxito de Nida.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Estratégico</div>
+        <div class="discovery-body">
+          <div class="discovery-q">¿Cómo están impactando las evaluaciones externas internacionales en vuestras necesidades de talento académico?</div>
+          <div class="discovery-intent">Cuantificar la urgencia y la presión institucional real.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Oportunidad</div>
+        <div class="discovery-body">
+          <div class="discovery-q">Si pudieras implementar una mejora en los procesos de selección en los próximos 6 meses, ¿cuál tendría mayor impacto?</div>
+          <div class="discovery-intent">Identificar prioridades y ventana de entrada concreta.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTIÓN DE OBJECIONES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Gestión de Objeciones</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="objection-list">
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Nuestro presupuesto como institución pública es muy limitado para consultoría externa.</div>
+        <div class="objection-a">
+          <p>Absolutamente comprensible. Por eso propongo empezar con un piloto acotado en un área crítica, donde podamos demostrar ROI de forma rápida y tangible. Además, podemos explorar modelos de colaboración interuniversitaria que optimicen los recursos disponibles.</p>
+          <div class="followup">→ Follow-up: ¿Qué formato de colaboración sería más viable dentro de vuestras restricciones presupuestarias?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>No estoy segura de que metodologías de España funcionen en el contexto báltico.</div>
+        <div class="objection-a">
+          <p>Excelente punto. Los principios de atracción de talento investigador son universales, pero la ejecución debe adaptarse siempre al contexto local. Mi propuesta es co-diseñar contigo, combinando expertise metodológico con tu conocimiento profundo del mercado lituano.</p>
+          <div class="followup">→ Follow-up: ¿Qué particularidades del mercado académico báltico consideras más críticas de entender desde el principio?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Necesitamos validar internamente que esto es prioritario antes de avanzar.</div>
+        <div class="objection-a">
+          <p>Muy sensato. ¿Qué te parecería si preparamos juntas un business case preliminar que puedas presentar internamente, mostrando el impacto potencial en la calidad de las contrataciones y en los resultados de las evaluaciones externas?</p>
+          <div class="followup">→ Follow-up: ¿Quiénes serían los stakeholders clave que deberían estar convencidos para que esto avance?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLEPLAY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Simulación de Reunión</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-bottom:20px;">Contexto: networking informal post-intercambio. Nida quiere conocer mejor el trabajo de Olivia y explorar sinergias.</p>
+    <div class="roleplay-convo">
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Olivia, me fascinó tu presentación sobre cómo gestionáis la selección de investigadores en Comillas. ¿Cuál ha sido tu mayor desafío en este rol?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Gracias, Nida. El mayor reto ha sido competir con instituciones anglosajonas por talento de primera línea cuando nuestro presupuesto no puede igualar sus salarios. Lo hemos resuelto sofisticando nuestra propuesta de valor: proyectos de impacto real, flexibilidad y una cultura verdaderamente colaborativa. ¿Cómo lo vivís en KVK?</div>
+          <div class="rp-note">Demuestra expertise + empatía con su contexto + devuelve la conversación</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Exactamente el mismo problema. Además, Lituania no suele ser el primer destino que consideran los investigadores internacionales. ¿Qué metodologías usáis para identificar candidatos realmente motivados?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Hemos desarrollado un framework de assessment que va mucho más allá del CV: evaluamos el alineamiento con la misión institucional, la capacidad de colaboración interdisciplinar y el potencial de impacto a largo plazo. Esto nos ha permitido reducir la rotación un 60%. Me encantaría mostrarte el modelo si te resulta útil.</div>
+          <div class="rp-note">Ofrece valor concreto sin vender agresivamente; genera curiosidad genuina</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Sería fantástico. ¿Crees que algo así podría adaptarse a nuestro contexto? Somos una institución pública con procesos bastante rígidos.</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Sin duda. Trabajar dentro de restricciones institucionales exige precisión metodológica aún mayor. Podríamos explorar un piloto en un departamento con necesidad urgente. ¿Qué área está bajo mayor presión actualmente por las evaluaciones externas?</div>
+          <div class="rp-note">Convierte la objeción en ventaja + propone siguiente paso concreto + ancla en urgencia real</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÓXIMOS PASOS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Próximos Pasos Recomendados</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="nextsteps-block">
+      <div class="nextsteps-label">Oportunidad Alta · Proceder con confianza · Score 78/100</div>
+      <ul class="nextsteps-list">
+        <li>Preparar un mini-caso de éxito de Comillas adaptado a los desafíos específicos de KVK para compartir en la reunión.</li>
+        <li>Proponer un piloto acotado en el área bajo mayor presión por las evaluaciones externas internacionales.</li>
+        <li>Solicitar introducción al Director Académico si la conversación evoluciona favorablemente.</li>
+        <li>Diseñar conjuntamente un business case preliminar que Nida pueda presentar internamente con impacto cuantificado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="report-footer">
+    <span class="footer-brand">Meeting Prep · Executive Intelligence</span>
+    <span class="footer-conf"><span class="conf-dot"></span>Confidencial · Olivia Boutin · 13 de abril de 2026</span>
+  </footer>
+</div>
+</div>
+
+
+<!-- ═══════════════════ ENGLISH ═══════════════════ -->
+<div id="sec-en" class="lang-section">
+<div class="page">
+
+  <header class="report-header">
+    <div class="header-eyebrow">Meeting Prep · Executive Intelligence</div>
+    <div class="header-main">
+      <div class="header-left">
+        <h1 class="report-title">Nida Baranauskienė</h1>
+        <p class="report-subtitle">Head of Human Resources · Klaipėdos valstybinė kolegija</p>
+      </div>
+      <div class="score-badge">78<div class="score-label">Score</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="meta-key">Prepared for</span><span class="meta-val">Olivia Boutin</span></div>
+      <div class="meta-item"><span class="meta-key">Date</span><span class="meta-val">April 13, 2026</span></div>
+      <div class="meta-item"><span class="meta-key">Sector</span><span class="meta-val">Higher Education · Applied Sciences</span></div>
+      <div class="meta-item"><span class="meta-key">Location</span><span class="meta-val">Klaipėda, Lithuania</span></div>
+    </div>
+  </header>
+
+  <!-- QUICK FACTS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Quick Facts</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-cell"><div class="fact-key">Institution</div><div class="fact-val">Klaipėdos valstybinė kolegija (KVK)</div></div>
+      <div class="fact-cell"><div class="fact-key">Market Position</div><div class="fact-val">3rd largest applied sciences university in Lithuania</div></div>
+      <div class="fact-cell"><div class="fact-key">Legacy</div><div class="fact-val">100 years of professional education</div></div>
+      <div class="fact-cell"><div class="fact-key">Academic Community</div><div class="fact-val">~4,000 enrolled students</div></div>
+      <div class="fact-cell"><div class="fact-key">Acceptance Rate</div><div class="fact-val">70% (EduRank 2026)</div></div>
+      <div class="fact-cell"><div class="fact-key">Key Areas</div><div class="fact-val">Finance, Cosmetology, Measurement, Erasmus+</div></div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Executive Summary</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; color:#2a2a2a;">
+      Nida Baranauskienė leads Human Resources at a century-old public institution specialising in practical professional training, with a strong commitment to internationalisation. Her interest in Olivia Boutin's profile stems directly from Olivia's experience recruiting international researchers at Universidad Comillas — a competency that transfers readily to the Baltic academic market, where growing competition for qualified talent and the pressure of international external assessments have become defining strategic challenges.
+    </p>
+  </section>
+
+  <!-- MEETING MODE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Meeting Mode · 60-Second Opening</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pitch-block">
+      <div class="pitch-label">Opening Script · Olivia Boutin</div>
+      <div class="pitch-text">
+        Nida, thank you for reaching out. At Comillas, I have built my career around solving the very challenge you describe: attracting exceptional international researchers to institutions competing against far larger players. I have developed academic employer branding and assessment methodologies that reduced our hiring timelines by 40% while significantly raising candidate quality. I see a natural alignment between your mission of building <em>meaningful careers</em> and the pressures KVK faces through its external evaluations. I would like to explore a focused pilot where we can demonstrate rapid impact in a critical area for you. What department is feeling the most urgent talent pressure right now?
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMED FACTS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Confirmed Facts</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-list">
+      <div class="fact-row high">
+        <span class="confidence-pill high">High</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Strong institutional scale, tradition, and consolidated academic reputation</div>
+          <div class="fact-row-source">Source: KVK Official Website</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">High</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Robust commitment to internationalisation through Erasmus+ and academic mobility programmes</div>
+          <div class="fact-row-source">Source: Institutional news and website</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">High</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Nida's tagline — "Helping researchers build meaningful careers" — maps directly onto Olivia's core expertise</div>
+          <div class="fact-row-source">Source: LinkedIn · Nida Baranauskienė</div>
+        </div>
+      </div>
+      <div class="fact-row med">
+        <span class="confidence-pill med">Medium</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Significant talent management volume with a 70% acceptance rate</div>
+          <div class="fact-row-source">Source: EduRank 2026</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">High</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Active international external evaluations across multiple programmes create acute pressure for qualified academic talent acquisition</div>
+          <div class="fact-row-source">Source: KVK News 2022–2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNALS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Signals &amp; Indicators</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="signals-list">
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Very High</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Proactive outreach following the university exchange</div>
+          <div class="signal-desc">Genuine, qualified interest — Nida is actively seeking solutions, not passively exploring.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">High</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Philosophical alignment: "Helping researchers build meaningful careers"</div>
+          <div class="signal-desc">Direct resonance with Olivia's specialisation in recruiting high-calibre researchers.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">High</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Active pressure from external evaluations and demand for mentors</div>
+          <div class="signal-desc">Real urgency in acquiring qualified academic talent — the window of opportunity is open.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+          <div class="strength-label">Medium</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Public institution with likely budgetary constraints</div>
+          <div class="signal-desc">Critical need for differentiation in talent acquisition, but financial margins are likely limited.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERLOCUTOR ANALYSIS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Interlocutor Analysis</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="interlocutor-card">
+      <div class="interlocutor-head">
+        <div>
+          <div class="interlocutor-name">Nida Baranauskienė</div>
+          <div class="interlocutor-title">Head of Human Resources · KVK</div>
+        </div>
+      </div>
+      <div class="interlocutor-body">
+        <div class="interlocutor-section">
+          <h4>Core Motivations</h4>
+          <ul>
+            <li>Building meaningful careers for researchers</li>
+            <li>Raising the quality of academic talent at KVK</li>
+            <li>Strengthening the institution's international standing</li>
+          </ul>
+        </div>
+        <div class="interlocutor-section">
+          <h4>Potential Internal Objections</h4>
+          <ul>
+            <li>Budget constraints typical of public-sector institutions</li>
+            <li>Complexity of attracting international talent to the Baltic market</li>
+            <li>Need for a clear ROI on any investment in talent acquisition</li>
+          </ul>
+        </div>
+      </div>
+      <div class="decision-style">
+        <div class="decision-style-label">Decision-Making Style</div>
+        <div class="decision-style-text">Impact-oriented and people-focused; values demonstrable expertise and institutional value alignment above purely commercial arguments.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVERY QUESTIONS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Discovery Questions</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="discovery-grid">
+      <div class="discovery-card">
+        <div class="discovery-type">Diagnostic</div>
+        <div class="discovery-body">
+          <div class="discovery-q">What are currently the biggest obstacles to attracting high-calibre international researchers to KVK?</div>
+          <div class="discovery-intent">Identify specific pain points in international talent acquisition.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Values</div>
+        <div class="discovery-body">
+          <div class="discovery-q">When you think about meaningful careers for researchers, what elements do you consider non-negotiable in your value proposition?</div>
+          <div class="discovery-intent">Connect with Nida's philosophy and map her success criteria.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Strategic</div>
+        <div class="discovery-body">
+          <div class="discovery-q">How are the international external evaluations currently shaping your academic talent needs?</div>
+          <div class="discovery-intent">Quantify the real urgency and institutional pressure.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Opportunity</div>
+        <div class="discovery-body">
+          <div class="discovery-q">If you could implement one improvement in your selection processes over the next six months, which would have the greatest impact?</div>
+          <div class="discovery-intent">Identify priorities and a concrete entry window.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTION HANDLING -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Objection Handling</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="objection-list">
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Our budget as a public institution is very limited for external consulting.</div>
+        <div class="objection-a">
+          <p>Completely understandable. That is precisely why I suggest starting with a focused pilot in one critical area — where we can demonstrate rapid, tangible ROI. We can also explore inter-university collaboration models that optimise available resources.</p>
+          <div class="followup">→ Follow-up: What collaboration format would be most viable within your budget constraints?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>I am not sure methodologies developed in Spain will translate to the Baltic context.</div>
+        <div class="objection-a">
+          <p>An excellent point. The principles underpinning researcher talent attraction are universal, but execution always needs to be tailored to the local context. My proposal is to co-design the approach with you — combining methodological expertise with your deep knowledge of the Lithuanian market.</p>
+          <div class="followup">→ Follow-up: Which particularities of the Baltic academic market do you consider most critical to understand from the outset?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>We need to validate internally that this is a priority before moving forward.</div>
+        <div class="objection-a">
+          <p>Absolutely the right approach. How about we build a preliminary business case together — one that you can present internally, showing the potential impact on hiring quality and external evaluation outcomes?</p>
+          <div class="followup">→ Follow-up: Who are the key stakeholders who would need to be convinced for this to move ahead?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLEPLAY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Meeting Simulation</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-bottom:20px;">Context: informal networking session post-exchange. Nida wants to learn more about Olivia's work and explore potential synergies.</p>
+    <div class="roleplay-convo">
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Olivia, I was fascinated by your presentation on how you manage researcher selection at Comillas. What has been your greatest challenge in this role?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Thank you, Nida. The greatest challenge has been competing with Anglo-Saxon institutions for top-tier talent when our budget cannot match their salaries. We solved it by refining our value proposition: high-impact projects, flexibility, and a genuinely collaborative culture. How does KVK experience this?</div>
+          <div class="rp-note">Demonstrates expertise + empathy with her context + returns the conversation</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Exactly the same problem. On top of that, Lithuania is rarely the first destination international researchers consider. What methodologies do you use to identify candidates who are truly motivated?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">We developed an assessment framework that goes well beyond the CV: we evaluate alignment with the institutional mission, capacity for interdisciplinary collaboration, and long-term impact potential. It has helped us reduce attrition by 60%. I would love to walk you through the model if it would be useful.</div>
+          <div class="rp-note">Delivers concrete value without aggressive selling; generates genuine curiosity</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">That would be wonderful. Do you think something like that could be adapted to our context? We are a public institution with quite rigid processes.</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Absolutely. Working within institutional constraints actually demands even greater methodological precision. We could explore a pilot in one department with an urgent need. Which area is currently under the most pressure from the external evaluations?</div>
+          <div class="rp-note">Turns the objection into an advantage + proposes a concrete next step + anchors in real urgency</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Recommended Next Steps</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="nextsteps-block">
+      <div class="nextsteps-label">High Opportunity · Proceed with Confidence · Score 78/100</div>
+      <ul class="nextsteps-list">
+        <li>Prepare a concise Comillas success story tailored to KVK's specific challenges and share it during the meeting.</li>
+        <li>Propose a focused pilot in the area under the greatest pressure from international external evaluations.</li>
+        <li>Request an introduction to the Academic Director if the conversation progresses positively.</li>
+        <li>Co-develop a preliminary business case that Nida can present internally, with quantified impact projections.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="report-footer">
+    <span class="footer-brand">Meeting Prep · Executive Intelligence</span>
+    <span class="footer-conf"><span class="conf-dot"></span>Confidential · Olivia Boutin · April 13, 2026</span>
+  </footer>
+</div>
+</div>
+
+
+<!-- ═══════════════════ FRANÇAIS ═══════════════════ -->
+<div id="sec-fr" class="lang-section">
+<div class="page">
+
+  <header class="report-header">
+    <div class="header-eyebrow">Préparation de Réunion · Intelligence Exécutive</div>
+    <div class="header-main">
+      <div class="header-left">
+        <h1 class="report-title">Nida Baranauskienė</h1>
+        <p class="report-subtitle">Directrice des Ressources Humaines · Klaipėdos valstybinė kolegija</p>
+      </div>
+      <div class="score-badge">78<div class="score-label">Score</div></div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="meta-key">Préparé pour</span><span class="meta-val">Olivia Boutin</span></div>
+      <div class="meta-item"><span class="meta-key">Date</span><span class="meta-val">13 avril 2026</span></div>
+      <div class="meta-item"><span class="meta-key">Secteur</span><span class="meta-val">Enseignement Supérieur · Sciences Appliquées</span></div>
+      <div class="meta-item"><span class="meta-key">Localisation</span><span class="meta-val">Klaipėda, Lituanie</span></div>
+    </div>
+  </header>
+
+  <!-- FICHE RAPIDE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Fiche Rapide</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-cell"><div class="fact-key">Institution</div><div class="fact-val">Klaipėdos valstybinė kolegija (KVK)</div></div>
+      <div class="fact-cell"><div class="fact-key">Position sur le marché</div><div class="fact-val">3e plus grande université de sciences appliquées de Lituanie</div></div>
+      <div class="fact-cell"><div class="fact-key">Héritage</div><div class="fact-val">100 ans de formation professionnelle</div></div>
+      <div class="fact-cell"><div class="fact-key">Communauté académique</div><div class="fact-val">~4 000 étudiants inscrits</div></div>
+      <div class="fact-cell"><div class="fact-key">Taux d'admission</div><div class="fact-val">70 % (EduRank 2026)</div></div>
+      <div class="fact-cell"><div class="fact-key">Domaines clés</div><div class="fact-val">Finance, Cosmétologie, Métrologie, Erasmus+</div></div>
+    </div>
+  </section>
+
+  <!-- RÉSUMÉ EXÉCUTIF -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Résumé Exécutif</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; color:#2a2a2a;">
+      Nida Baranauskienė dirige les ressources humaines d'une institution publique centenaire spécialisée dans la formation professionnelle pratique, avec un engagement fort en faveur de l'internationalisation. Son intérêt pour le profil d'Olivia Boutin découle directement de l'expérience de celle-ci dans le recrutement de chercheurs internationaux à l'Université Comillas — une compétence directement transposable au marché académique balte, où la concurrence croissante pour les talents qualifiés et la pression des évaluations externes internationales constituent des enjeux stratégiques majeurs.
+    </p>
+  </section>
+
+  <!-- MODE RÉUNION -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Mode Réunion · Discours d'Ouverture (60 secondes)</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pitch-block">
+      <div class="pitch-label">Script d'ouverture · Olivia Boutin</div>
+      <div class="pitch-text">
+        Nida, merci de l'intérêt que vous portez à mon profil. À Comillas, j'ai construit ma carrière autour d'un défi précisément identique à celui que vous décrivez : attirer des chercheurs internationaux d'exception dans des institutions qui se mesurent à des acteurs bien plus puissants. J'ai développé des méthodologies d'assessment et de marque employeur académique qui ont réduit nos délais de recrutement de 40 %, tout en rehaussant significativement la qualité des candidats. Je perçois une convergence naturelle entre votre mission — construire des <em>carrières porteuses de sens</em> — et les défis auxquels KVK est confrontée dans le cadre de ses évaluations externes. Je souhaiterais explorer un pilote ciblé nous permettant de démontrer un impact rapide dans un domaine critique pour votre institution. Quel département ressent le besoin le plus urgent en matière de recrutement de talents ?
+      </div>
+    </div>
+  </section>
+
+  <!-- FAITS CONFIRMÉS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Faits Confirmés</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="facts-list">
+      <div class="fact-row high">
+        <span class="confidence-pill high">Élevée</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Envergure institutionnelle, tradition séculaire et réputation académique consolidée</div>
+          <div class="fact-row-source">Source : Site officiel KVK</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Élevée</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Engagement affirmé en faveur de l'internationalisation via Erasmus+ et les programmes de mobilité académique</div>
+          <div class="fact-row-source">Source : Actualités et site institutionnel</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Élevée</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Le tagline de Nida — "Helping researchers build meaningful careers" — s'aligne directement avec la spécialisation d'Olivia</div>
+          <div class="fact-row-source">Source : LinkedIn · Nida Baranauskienė</div>
+        </div>
+      </div>
+      <div class="fact-row med">
+        <span class="confidence-pill med">Moyenne</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Volume de gestion des talents significatif, avec un taux d'admission de 70 %</div>
+          <div class="fact-row-source">Source : EduRank 2026</div>
+        </div>
+      </div>
+      <div class="fact-row high">
+        <span class="confidence-pill high">Élevée</span>
+        <div class="fact-row-body">
+          <div class="fact-row-title">Évaluations externes internationales actives sur plusieurs programmes, générant une pression aiguë pour l'attraction de talents académiques qualifiés</div>
+          <div class="fact-row-source">Source : Actualités KVK 2022–2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNAUX ET INDICATEURS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Signaux et Indicateurs</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="signals-list">
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Très élevée</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Prise de contact proactive à l'issue de l'échange universitaire</div>
+          <div class="signal-desc">Intérêt authentique et qualifié — Nida recherche activement des solutions, sans attendre.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Élevée</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Convergence philosophique : "Helping researchers build meaningful careers"</div>
+          <div class="signal-desc">Résonance directe avec la spécialisation d'Olivia dans le recrutement de chercheurs de haut niveau.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+          <div class="strength-label">Élevée</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Pression réelle exercée par les évaluations externes et besoin urgent de mentors</div>
+          <div class="signal-desc">Urgence avérée d'acquisition de talents académiques qualifiés — la fenêtre d'opportunité est ouverte.</div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-strength">
+          <div class="strength-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+          <div class="strength-label">Moyenne</div>
+        </div>
+        <div class="signal-body">
+          <div class="signal-headline">Institution publique avec des contraintes budgétaires probables</div>
+          <div class="signal-desc">Besoin critique de différenciation dans l'acquisition de talents, mais marges financières certainement limitées.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYSE DE L'INTERLOCUTRICE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Analyse de l'Interlocutrice</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="interlocutor-card">
+      <div class="interlocutor-head">
+        <div>
+          <div class="interlocutor-name">Nida Baranauskienė</div>
+          <div class="interlocutor-title">Directrice des Ressources Humaines · KVK</div>
+        </div>
+      </div>
+      <div class="interlocutor-body">
+        <div class="interlocutor-section">
+          <h4>Motivations Clés</h4>
+          <ul>
+            <li>Construire des carrières porteuses de sens pour les chercheurs</li>
+            <li>Élever le niveau des talents académiques au sein de KVK</li>
+            <li>Renforcer le rayonnement international de l'institution</li>
+          </ul>
+        </div>
+        <div class="interlocutor-section">
+          <h4>Objections Potentielles</h4>
+          <ul>
+            <li>Contraintes budgétaires propres au secteur public</li>
+            <li>Complexité d'attraction de talents internationaux sur le marché balte</li>
+            <li>Nécessité de démontrer un ROI clair pour toute investissement</li>
+          </ul>
+        </div>
+      </div>
+      <div class="decision-style">
+        <div class="decision-style-label">Style de Décision</div>
+        <div class="decision-style-text">Orientée impact et développement des personnes ; valorise l'expertise démontrée et l'alignement des valeurs institutionnelles par-dessus les arguments purement commerciaux.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS DE DÉCOUVERTE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Questions de Découverte</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="discovery-grid">
+      <div class="discovery-card">
+        <div class="discovery-type">Diagnostic</div>
+        <div class="discovery-body">
+          <div class="discovery-q">Quels sont aujourd'hui les principaux obstacles à l'attraction de chercheurs internationaux de haut niveau à KVK ?</div>
+          <div class="discovery-intent">Identifier les points de friction spécifiques dans l'acquisition internationale de talents.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Valeurs</div>
+        <div class="discovery-body">
+          <div class="discovery-q">Quels éléments considérez-vous comme non négociables dans votre proposition de valeur envers les chercheurs ?</div>
+          <div class="discovery-intent">Se connecter à la philosophie de Nida et cartographier ses critères de succès.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Stratégique</div>
+        <div class="discovery-body">
+          <div class="discovery-q">Comment les évaluations externes internationales influencent-elles actuellement vos besoins en talents académiques ?</div>
+          <div class="discovery-intent">Quantifier l'urgence réelle et la pression institutionnelle.</div>
+        </div>
+      </div>
+      <div class="discovery-card">
+        <div class="discovery-type">Opportunité</div>
+        <div class="discovery-body">
+          <div class="discovery-q">Si vous pouviez mettre en œuvre une amélioration de vos processus de sélection dans les six prochains mois, laquelle aurait le plus grand impact ?</div>
+          <div class="discovery-intent">Identifier les priorités et une fenêtre d'entrée concrète.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTION DES OBJECTIONS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Gestion des Objections</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="objection-list">
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Notre budget, en tant qu'institution publique, est très limité pour du conseil externe.</div>
+        <div class="objection-a">
+          <p>C'est tout à fait compréhensible. C'est précisément pour cela que je propose de commencer par un pilote ciblé sur une zone critique — où nous pouvons démontrer un ROI rapide et tangible. Nous pouvons également explorer des modèles de collaboration interuniversitaire permettant d'optimiser les ressources disponibles.</p>
+          <div class="followup">→ Relance : Quel format de collaboration serait le plus viable au regard de vos contraintes budgétaires ?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Je ne suis pas certaine que des méthodologies développées en Espagne soient transposables au contexte balte.</div>
+        <div class="objection-a">
+          <p>C'est un point excellent. Les principes sous-jacents à l'attraction de chercheurs talentueux sont universels, mais leur mise en œuvre doit toujours être adaptée au contexte local. Ma proposition est de co-construire l'approche avec vous — en combinant expertise méthodologique et votre connaissance approfondie du marché lituanien.</p>
+          <div class="followup">→ Relance : Quelles spécificités du marché académique balte vous semblent les plus importantes à intégrer dès le départ ?</div>
+        </div>
+      </div>
+      <div class="objection-card">
+        <div class="objection-q"><span class="obj-icon">❝</span>Nous devons d'abord valider en interne que c'est bien une priorité avant d'avancer.</div>
+        <div class="objection-a">
+          <p>C'est une démarche parfaitement sensée. Et si nous construisions ensemble un business case préliminaire — que vous pourriez présenter en interne — mettant en évidence l'impact potentiel sur la qualité des recrutements et les résultats des évaluations externes ?</p>
+          <div class="followup">→ Relance : Quels sont les parties prenantes clés qu'il faudrait convaincre pour que ce projet avance ?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION DE RÉUNION -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Simulation de Réunion</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-bottom:20px;">Contexte : networking informel post-échange. Nida souhaite mieux connaître le travail d'Olivia et explorer des synergies potentielles.</p>
+    <div class="roleplay-convo">
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Olivia, votre présentation sur la sélection de chercheurs à Comillas m'a vraiment captivée. Quel a été votre plus grand défi dans ce rôle ?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Merci, Nida. Le plus grand défi a été de rivaliser avec des institutions anglo-saxonnes pour attirer des talents de premier plan, alors que notre budget ne peut égaler leurs salaires. Nous l'avons résolu en affinant notre proposition de valeur : des projets à fort impact, de la flexibilité et une culture véritablement collaborative. Comment cela se passe-t-il à KVK ?</div>
+          <div class="rp-note">Démontre l'expertise + empathie avec son contexte + restitue la parole</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Exactement le même problème. De plus, la Lituanie n'est rarement la première destination envisagée par les chercheurs internationaux. Quelles méthodologies utilisez-vous pour identifier des candidats véritablement motivés ?</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Nous avons développé un framework d'assessment qui va bien au-delà du CV : nous évaluons l'alignement avec la mission institutionnelle, la capacité de collaboration interdisciplinaire et le potentiel d'impact à long terme. Cela nous a permis de réduire le taux de rotation de 60 %. Je serais ravie de vous présenter ce modèle si cela vous est utile.</div>
+          <div class="rp-note">Apporte une valeur concrète sans démarche commerciale agressive ; génère une curiosité authentique</div>
+        </div>
+      </div>
+      <div class="rp-turn interlocutor">
+        <div class="rp-avatar">NB</div>
+        <div>
+          <div class="rp-bubble">Ce serait formidable. Pensez-vous que quelque chose comme cela pourrait être adapté à notre contexte ? Nous sommes une institution publique avec des processus assez rigides.</div>
+        </div>
+      </div>
+      <div class="rp-turn consultant">
+        <div class="rp-avatar">OB</div>
+        <div>
+          <div class="rp-bubble">Absolument. Travailler dans un cadre de contraintes institutionnelles exige précisément une rigueur méthodologique accrue. Nous pourrions explorer un pilote dans un département confronté à une nécessité urgente. Quel domaine est actuellement le plus sous pression du fait des évaluations externes ?</div>
+          <div class="rp-note">Transforme l'objection en avantage + propose une prochaine étape concrète + ancre dans l'urgence réelle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCHAINES ÉTAPES -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Prochaines Étapes Recommandées</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="nextsteps-block">
+      <div class="nextsteps-label">Opportunité Élevée · Procéder avec Confiance · Score 78/100</div>
+      <ul class="nextsteps-list">
+        <li>Préparer une étude de cas succincte issue de l'expérience Comillas, adaptée aux défis spécifiques de KVK, à partager lors de la réunion.</li>
+        <li>Proposer un pilote ciblé dans le domaine soumis à la plus forte pression des évaluations externes internationales.</li>
+        <li>Solliciter une introduction auprès du Directeur Académique si la conversation évolue favorablement.</li>
+        <li>Co-construire un business case préliminaire que Nida pourra présenter en interne, avec des projections d'impact quantifiées.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="report-footer">
+    <span class="footer-brand">Préparation de Réunion · Intelligence Exécutive</span>
+    <span class="footer-conf"><span class="conf-dot"></span>Confidentiel · Olivia Boutin · 13 avril 2026</span>
+  </footer>
+</div>
+</div>
+
+<script>
+function switchLang(lang) {
+  var sections = document.querySelectorAll('.lang-section');
+  for (var i = 0; i < sections.length; i++) {
+    sections[i].style.display = 'none';
+    sections[i].classList.remove('visible');
+  }
+  var btns = document.querySelectorAll('.lang-btn');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.remove('active');
+  }
+  var target = document.getElementById('sec-' + lang);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.add('visible');
+  }
+  var activeBtn = document.getElementById('btn-' + lang);
+  if (activeBtn) activeBtn.classList.add('active');
+  window.scrollTo(0, 0);
+  return false;
+}
+window.onload = function() { switchLang('es'); };
+</script>
+</body>
+</html>
